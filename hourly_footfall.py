@@ -44,18 +44,4 @@ hourly_footfall = (
         countDistinct("DeviceID").alias("unique_visitors"),
         count("*").alias("total_gps_pings")
     )
-    .orderBy("StoreID", "hour")
-)
-
-# Display results
-print("\nGeoPulse Hourly Footfall Analysis:")
-hourly_footfall.show(50, truncate=False)
-
-# Save hourly footfall results
-hourly_footfall.coalesce(1).write.mode("overwrite").option(
-    "header", "true"
-).csv("data/processed/hourly_footfall")
-
-print("\nHourly footfall analysis completed successfully!")
-
-sedona.stop()
+ 
