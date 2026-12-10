@@ -95,19 +95,3 @@ visitor_counts = sedona.sql("""
     ORDER BY StoreID
 """)
 
-print("\nStore Catchment Visitor Analysis:")
-visitor_counts.show(truncate=False)
-
-# Save spatial join results
-visitor_data.write.mode("overwrite").option(
-    "header", "true"
-).csv("data/processed/store_visitor_data")
-
-# Save visitor summary
-visitor_counts.coalesce(1).write.mode("overwrite").option(
-    "header", "true"
-).csv("data/processed/store_visitor_summary")
-
-print("\nSpatial join completed successfully!")
-
-sedona.stop()
