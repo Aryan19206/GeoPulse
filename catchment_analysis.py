@@ -41,19 +41,3 @@ catchments = sedona.sql("""
     FROM stores
 """)
 
-catchments.createOrReplaceTempView("catchments")
-
-# Display a concise validation report
-sedona.sql("""
-    SELECT
-        StoreID,
-        StoreName,
-        ST_GeometryType(catchment_area) AS geometry_type,
-        ST_IsValid(catchment_area) AS is_valid,
-        ST_SRID(catchment_area) AS srid
-    FROM catchments
-""").show(truncate=False)
-
-print("500-metre catchment analysis completed!")
-
-sedona.stop()
