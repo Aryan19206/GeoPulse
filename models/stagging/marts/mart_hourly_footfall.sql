@@ -1,0 +1,10 @@
+
+{{ config(materialized='table') }}
+
+SELECT
+    DATE_TRUNC('HOUR', EVENT_TIMESTAMP) AS EVENT_HOUR,
+    COUNT(*) AS TOTAL_GPS_PINGS,
+    COUNT(DISTINCT DEVICE_ID) AS UNIQUE_VISITORS
+FROM {{ ref('stg_gps_pings') }}
+GROUP BY 1
+ORDER BY 1

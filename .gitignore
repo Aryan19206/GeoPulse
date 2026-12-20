@@ -1,0 +1,33 @@
+
+
+# Python environments
+.venv/
+.venv312/
+__pycache__/
+*.pyc
+
+# Secrets and credentials
+**/secrets.toml
+.env
+profiles.yml
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Logs
+logs/
+*.log
+
+# dbt generated files
+**/target/
+**/dbt_packages/
+
+# IDE
+.vscode/
+
+# Spark generated files
+_SUCCESS
+*.crc
+._*
+
