@@ -1,29 +1,51 @@
-GeoPulse – Hyper-Local Retail Mobility Analytics
+# 📍 GeoPulse – Hyper-Local Retail Mobility Analytics
 
-GeoPulse is a geospatial analytics project that uses GPS mobility data to understand customer movement, identify high-footfall areas, and support smarter retail store location decisions.
+GeoPulse is a geospatial analytics project that uses anonymized GPS mobility data to analyze customer footfall, store catchment areas, and geographic overlap between retail stores.
 
-Features
+## 🛠️ Tech Stack
 
-- GPS data generation and processing
-- Data cleaning and preprocessing
-- Spatial analysis using Python
-- Customer mobility analysis
-- Footfall and location-based insights
-- Retail store location optimization
-
-Tech Stack
-
-- Python
-- Pandas
-- GeoPandas
+- Python & Pandas
+- Apache Spark & Apache Sedona
 - Snowflake
-- Kepler.gl
-- Apache Sedona
+- dbt
+- Streamlit & Plotly
 
-Project Goal
+## 🚀 Key Features
 
-To help retail businesses identify high-potential store locations, understand customer movement, and reduce the risk of cannibalizing existing stores.
+- Generated 100,000 synthetic GPS pings.
+- Cleaned and processed location data.
+- Performed spatial joins using Apache Sedona.
+- Analyzed 500-metre store catchment areas.
+- Calculated unique visitors and hourly footfall.
+- Analyzed geographic overlap between stores.
+- Built an interactive Streamlit dashboard connected to Snowflake.
 
-Status
+## 📊 Sample Results
 
-🚧 Currently under development.
+| Store | Unique Visitors | GPS Pings |
+|---|---:|---:|
+| Store A | 2,850 | 4,917 |
+| Store B | 2,488 | 3,806 |
+| Store C | 2,190 | 3,176 |
+
+## 🏗️ Workflow
+
+GPS Data → Data Cleaning → Apache Spark & Sedona → Snowflake → dbt → Streamlit Dashboard
+
+## ▶️ Run the Dashboard
+
+```bash
+git clone https://github.com/Aryan19206/GeoPulse.git
+cd GeoPulse
+python3.12 -m venv .venv312
+source .venv312/bin/activate
+pip install pyspark geopandas apache-sedona snowflake-connector-python dbt-core dbt-snowflake streamlit plotly pandas
+streamlit run dashboard/app.py
+```
+
+Configure your Snowflake credentials locally in `dashboard/.streamlit/secrets.toml`. Never upload credentials to GitHub.
+
+## 👨‍💻 Author
+
+**Aryan Gupta**
+
